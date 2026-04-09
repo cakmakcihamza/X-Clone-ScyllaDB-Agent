@@ -1,0 +1,70 @@
+### Register User 1
+# @name registerUser1
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "display_name": "Alice",
+  "bio": "Software Engineer"
+}
+
+### Get User 1
+GET http://localhost:3000/users/alice
+
+### Register User 2
+# @name registerUser2
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "display_name": "Bob",
+  "bio": "Data Scientist"
+}
+
+### Follow User 1 from User 2
+POST http://localhost:3000/follow
+Content-Type: application/json
+
+{
+  "follower_id": "{{registerUser2.response.body.user_id}}",
+  "followee_id": "{{registerUser1.response.body.user_id}}"
+}
+
+### Unfollow User 1 from User 2
+POST http://localhost:3000/unfollow
+Content-Type: application/json
+
+{
+  "follower_id": "{{registerUser2.response.body.user_id}}",
+  "followee_id": "{{registerUser1.response.body.user_id}}"
+}
+
+### User 1 Creates Tweet
+# @name createTweet
+POST http://localhost:3000/tweets
+Content-Type: application/json
+
+{
+  "user_id": "{{registerUser1.response.body.user_id}}",
+  "content": "Hello World! This is my first tweet about #scylladb and #nosql."
+}
+
+### Get User 1 Tweets
+GET http://localhost:3000/users/alice/tweets
+
+### Get Timeline of User 2
+GET http://localhost:3000/timeline/{{registerUser2.response.body.user_id}}
+
+### Like Tweet
+POST http://localhost:3000/tweets/{{createTweet.response.body.tweet_id}}/like
+
+### Get Tweet Likes
+GET http://localhost:3000/tweets/{{createTweet.response.body.tweet_id}}/likes
+
+### Get Hashtag Feed
+GET http://localhost:3000/hashtags/scylladb
+
+### Health Check
+GET http://localhost:3000/health

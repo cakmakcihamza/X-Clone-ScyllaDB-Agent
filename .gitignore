@@ -1,0 +1,13 @@
+# Genel
+.env
+.env.local
+*.log
+.DS_Store
+
+# Node.js
+node_modules/
+dist/
+coverage/
+
+# Docker volumes
+scylla-data/
