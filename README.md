@@ -1,6 +1,6 @@
 # X Clone with ScyllaDB
 Öğrenci: Hamza Çakmakçı
-Okul No: 2021000
+Okul No: 23080410037
 
 ## 1. Proje Açıklaması
 Bu proje, ScyllaDB backend ve Node.js Express API kullanılarak geliştirilmiş bir X (Twitter) klonudur. Proje, ScyllaDB'nin Wide Column Store yetenekleri için counter tabloları, query-driven veri modellemesi ve bucketing pratiklerini içermektedir.
